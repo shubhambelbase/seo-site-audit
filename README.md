@@ -100,17 +100,34 @@ Report: site-audit.csv
 
 The CSV contains one row per page with columns:
 `url, status, ms, words, h1, title, description, canonical, robots, og_image, images, images_no_alt, schema_types, inbound_links, issues`
+(plus `og_title, og_description, twitter_card, heading_issues, schema_issues, image_issues` in `site-audit-console.js`).
 
 ## Scripts in this repo
 
 | File | What it does | Where it runs |
 |---|---|---|
-| [`site-audit-console.js`](site-audit-console.js) | Full SEO audit of all sitemap pages + automatic CSV download | Browser console |
-| [`site-audit.mjs`](site-audit.mjs) | Same full audit | Node.js 18+ |
+| [`site-audit-console.js`](site-audit-console.js) | All-in-one browser SEO suite (full audit + heading outline + schema summary + image audit + keyword cannibalization + broken/orphan/unlisted links + optional internal-link suggestions & IndexNow) | Browser console |
+| [`site-audit.mjs`](site-audit.mjs) | Full SEO audit of all sitemap pages + `site-audit.csv` | Node.js 18+ |
 | [`check-links-console.js`](check-links-console.js) | Broken internal links + orphan pages | Browser console |
 | [`check-links.mjs`](check-links.mjs) | Same link & orphan check | Node.js 18+ |
 | [`inspect-urls.mjs`](inspect-urls.mjs) | Per-URL status, redirects, title, canonical, robots, H1, word count → CSV | Node.js 18+ |
+| [`internal-link-suggester-console.js`](internal-link-suggester-console.js) | Finds unlinked keyword mentions and suggests internal links (edit `TARGETS` first) | Browser console |
+| [`serp-preview-console.js`](serp-preview-console.js) | Google result + social share preview, truncation flags | Browser console |
+| [`image-audit-console.js`](image-audit-console.js) | Image size, format, alt text, lazy-loading, dimensions | Browser console |
+| [`heading-outline-console.js`](heading-outline-console.js) | H1-H6 outline per page, skipped-level detection | Browser console |
+| [`schema-extractor-console.js`](schema-extractor-console.js) | All JSON-LD structured data, validity, full JSON dump | Browser console |
+| [`cannibalization-finder-console.js`](cannibalization-finder-console.js) | Page pairs targeting the same title/H1 keywords | Browser console |
+| [`indexnow-submitter-console.js`](indexnow-submitter-console.js) | Submit all sitemap URLs to IndexNow (Bing/Yandex; set `KEY` first) | Browser console |
 | [`GUIDE.md`](GUIDE.md) | Which script to run and how to read the report | — |
+
+### Configuring optional checks in `site-audit-console.js`
+
+Edit the `CONFIG` object at the top of [`site-audit-console.js`](site-audit-console.js) before pasting:
+
+- `CHECK_IMAGE_SIZES` (`true`) — fetch each unique image once to check KB size (`MAX_IMAGE_KB: 200`).
+- `DOWNLOAD_SCHEMA_JSON` (`false`) — also download `schema-dump.json`.
+- `LINK_TARGETS` (`{}`) — add `'keyword': '/path'` pairs to find unlinked internal-link opportunities.
+- `INDEXNOW_KEY` (`''`) — paste your IndexNow key to enable submission (`INDEXNOW_DRY_RUN: true` by default).
 
 ## Who is this for?
 
@@ -160,8 +177,6 @@ It will struggle with single-page apps, login-walled sites, huge marketplaces, a
 
 - [ ] Google Search Console index-status checker (URL Inspection API)
 - [ ] PageSpeed Insights / Core Web Vitals batch checker
-- [ ] IndexNow submitter (ping Bing/Yandex after deploy)
-- [ ] Internal-link suggester (find unlinked mentions of your key pages)
 - [ ] Anchor-text quality report
 
 ## Contributing

@@ -24,11 +24,18 @@ node check-links.mjs https://example.com
 
 | File | What it does | Run where |
 | --- | --- | --- |
-| `site-audit-console.js` | Full SEO audit of all sitemap pages + CSV download | Browser console |
-| `site-audit.mjs` | Same full audit | Node terminal |
+| `site-audit-console.js` | All-in-one SEO suite (full audit, headings, schema, images, cannibalization, links, optional link suggestions & IndexNow) + CSV download | Browser console |
+| `site-audit.mjs` | Full SEO audit of all sitemap pages + CSV report | Node terminal |
 | `check-links-console.js` | Broken internal links + orphan pages | Browser console |
 | `check-links.mjs` | Same link check | Node terminal |
 | `inspect-urls.mjs` | Per-URL status, title, canonical, robots, H1, and word count report | Node terminal |
+| `internal-link-suggester-console.js` | Unlinked keyword mentions to suggested internal links (edit `TARGETS` first) | Browser console |
+| `serp-preview-console.js` | Google and social preview + truncation flags | Browser console |
+| `image-audit-console.js` | Image size, format, alt text, lazy-loading, and dimensions | Browser console |
+| `heading-outline-console.js` | H1-H6 structure problems and skipped levels | Browser console |
+| `schema-extractor-console.js` | JSON-LD inventory, validity, and JSON dump | Browser console |
+| `cannibalization-finder-console.js` | Pages competing for the same title/H1 keywords | Browser console |
+| `indexnow-submitter-console.js` | Submit sitemap URLs to IndexNow (set `KEY` first) | Browser console |
 | `README.md` | Project overview | GitHub |
 | `GUIDE.md` | This guide | GitHub |
 
