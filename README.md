@@ -85,11 +85,11 @@ node check-links.mjs https://example.com
 ## Example output
 
 ```
-Auditing 41 pages on https://shuddhatype.space...
- https://shuddhatype.space/  (382ms, 1344 words, schema: Organization/WebSite/SoftwareApplication/FAQPage)
+Auditing 41 pages on https://example.com...
+⚠ https://example.com/  (382ms, 1344 words, schema: Organization/WebSite/SoftwareApplication/FAQPage)
     - title long (64)
     - 2/5 images missing alt
- https://shuddhatype.space/tools  (342ms, 1000 words, schema: Organization/CollectionPage/ItemList/FAQPage/BreadcrumbList)
+✓ https://example.com/tools  (342ms, 1000 words, schema: Organization/CollectionPage/ItemList/FAQPage/BreadcrumbList)
 
 === BROKEN INTERNAL LINKS: 0 ===
 === ORPHAN PAGES: 0 ===
@@ -171,7 +171,3 @@ Issues and pull requests are welcome. Keep the zero-dependency promise: plain Ja
 ## License
 
 [MIT](LICENSE) — use it, modify it, ship it.
-
----
-
-Built while auditing [ShuddhaType](https://shuddhatype.space) and [CheckYourCut](https://checkyourcut.com) — two small sites that needed exactly this.

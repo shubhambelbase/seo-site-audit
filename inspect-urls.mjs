@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // inspect-urls.mjs — inspect every URL in a sitemap (or a text file of URLs)
 // Usage:
-//   node inspect-urls.mjs https://shuddhatype.space/sitemap-index.xml
+//   node inspect-urls.mjs https://example.com/sitemap-index.xml
 //   node inspect-urls.mjs urls.txt
-//   node inspect-urls.mjs https://checkyourcut.com/sitemap-index.xml --out report.csv
+//   node inspect-urls.mjs https://example.com/sitemap-index.xml --out report.csv
 // Requires Node 18+ (built-in fetch). No dependencies.
 // Checks per URL: status, redirects, final URL, response time, title,
 // meta description, canonical, meta robots (noindex), H1 count, word count approx.

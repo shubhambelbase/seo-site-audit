@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // site-audit.mjs — all-in-one SEO audit for every sitemap page
-// Usage: node site-audit.mjs https://shuddhatype.space
+// Usage: node site-audit.mjs https://example.com
 // Checks: status, response time, title/description presence+length+duplicates,
 // canonical, noindex, H1 count, word count (thin pages), OG tags,
 // JSON-LD schema validity, images missing alt, broken internal links, orphans.

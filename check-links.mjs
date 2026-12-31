@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // check-links.mjs — broken internal link + orphan page checker
-// Usage: node check-links.mjs https://shuddhatype.space
-//        node check-links.mjs https://checkyourcut.com
+// Usage: node check-links.mjs https://example.com
 // Node 18+, no dependencies. Crawls sitemap pages, extracts internal links,
 // checks every linked URL's status, and reports:
 //   - BROKEN: internal links returning non-200 (with pages linking to them)

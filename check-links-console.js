@@ -1,5 +1,5 @@
 // Broken-link + orphan checker — BROWSER CONSOLE version
-// Open your site (e.g. shuddhatype.space), F12 -> Console, paste all, Enter.
+// Open your site (e.g. example.com), F12 -> Console, paste all, Enter.
 (async () => {
   const origin = location.origin;
   async function collect(url, seen = new Set()) {
