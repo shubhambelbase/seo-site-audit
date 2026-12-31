@@ -34,4 +34,4 @@ Zero-dependency JavaScript toolkit (`seo-site-audit`) that audits sitemap pages 
 ## Status
 - Last updated: 2026-12-31
 - Verified locally with `node --check` and an end-to-end mock HTTP server covering all 5 scripts (including `/sitemap.xml` fallback, decoded `&amp;` title length, relative canonical, reversed meta attribute order, orphan/broken detection, and no-arg CLI error handling).
-- Next steps: publish to `https://github.com/shubhambelbase/seo-site-audit` (public) and add repository topics.
+- Next steps: none (published as public repo `https://github.com/shubhambelbase/seo-site-audit` with topics `seo`, `technical-seo`, `sitemap`, `nodejs`, `javascript`, `zero-dependency`).
