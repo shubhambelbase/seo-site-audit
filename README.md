@@ -5,6 +5,7 @@
 Audit every page in your sitemap for technical SEO problems — broken links, orphan pages, duplicate titles, missing meta tags, invalid schema, thin content, and more — in seconds, for free, with no install and no API keys.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/shubhambelbase/seo-site-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/shubhambelbase/seo-site-audit/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blue.svg)](#contributing)
@@ -179,7 +180,7 @@ It will struggle with single-page apps, login-walled sites, huge marketplaces, a
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep the zero-dependency promise: plain JavaScript, Node 18+ built-ins only, and every script must work by copy-paste (console) or a single `node` command.
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Keep the zero-dependency promise: plain JavaScript, Node 18+ built-ins only, and every script must work by copy-paste (console) or a single `node` command. Run `node tests/smoke.mjs` before opening a PR.
 
 ## License
 

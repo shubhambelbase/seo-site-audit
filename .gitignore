@@ -1,5 +1,6 @@
 # Generated audit reports
 *.csv
+*.zip
 
 # OS and editor files
 .DS_Store
