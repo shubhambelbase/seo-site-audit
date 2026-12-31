@@ -29,7 +29,7 @@ This toolkit catches those problems with **plain JavaScript and zero dependencie
 1. Open your website in Chrome, Edge, or Firefox.
 2. Press **F12** and open the **Console** tab.
 3. Paste the contents of [`site-audit-console.js`](site-audit-console.js) and press **Enter**.
-4. Watch the report print live — `site-audit.csv` downloads automatically.
+4. Watch the report print live — `<host>-<date>-seo-reports.zip` downloads automatically with every CSV and JSON report inside.
 
 > **Note:** The console version only works on the site in the current tab (browser CORS rules). To audit another site you own, open that site first, then paste. Don't run it on Google or someone else's site — it will check *that* site's sitemap, not yours.
 
@@ -100,13 +100,12 @@ Report: site-audit.csv
 
 The CSV contains one row per page with columns:
 `url, status, ms, words, h1, title, description, canonical, robots, og_image, images, images_no_alt, schema_types, inbound_links, issues`
-(plus `og_title, og_description, twitter_card, heading_issues, schema_issues, image_issues` in `site-audit-console.js`).
 
 ## Scripts in this repo
 
 | File | What it does | Where it runs |
 |---|---|---|
-| [`site-audit-console.js`](site-audit-console.js) | All-in-one browser SEO suite (full audit + heading outline + schema summary + image audit + keyword cannibalization + broken/orphan/unlisted links + optional internal-link suggestions & IndexNow) | Browser console |
+| [`site-audit-console.js`](site-audit-console.js) | All-in-one browser SEO toolkit (single crawl, every check below, bundles all CSVs + `schema-dump.json` into `<host>-<date>-seo-reports.zip`) | Browser console |
 | [`site-audit.mjs`](site-audit.mjs) | Full SEO audit of all sitemap pages + `site-audit.csv` | Node.js 18+ |
 | [`check-links-console.js`](check-links-console.js) | Broken internal links + orphan pages | Browser console |
 | [`check-links.mjs`](check-links.mjs) | Same link & orphan check | Node.js 18+ |
@@ -120,14 +119,13 @@ The CSV contains one row per page with columns:
 | [`indexnow-submitter-console.js`](indexnow-submitter-console.js) | Submit all sitemap URLs to IndexNow (Bing/Yandex; set `KEY` first) | Browser console |
 | [`GUIDE.md`](GUIDE.md) | Which script to run and how to read the report | — |
 
-### Configuring optional checks in `site-audit-console.js`
+### Configuring `site-audit-console.js`
 
-Edit the `CONFIG` object at the top of [`site-audit-console.js`](site-audit-console.js) before pasting:
+Edit the top of [`site-audit-console.js`](site-audit-console.js) before pasting:
 
-- `CHECK_IMAGE_SIZES` (`true`) — fetch each unique image once to check KB size (`MAX_IMAGE_KB: 200`).
-- `DOWNLOAD_SCHEMA_JSON` (`false`) — also download `schema-dump.json`.
-- `LINK_TARGETS` (`{}`) — add `'keyword': '/path'` pairs to find unlinked internal-link opportunities.
-- `INDEXNOW_KEY` (`''`) — paste your IndexNow key to enable submission (`INDEXNOW_DRY_RUN: true` by default).
+- `RUN` — toggle any check (`audit`, `links`, `linkSuggestions`, `serpPreview`, `imageAudit`, `headings`, `schema`, `cannibalization`, `indexnow`).
+- `TARGETS` (`{}`) — add `'keyword': '/path'` pairs to generate `internal-link-suggestions.csv` inside the ZIP.
+- `INDEXNOW_KEY` (`''`) — paste your IndexNow key and set `RUN.indexnow = true` (`INDEXNOW_DRY_RUN = true` by default so nothing submits accidentally).
 
 ## Who is this for?
 

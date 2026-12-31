@@ -8,7 +8,7 @@ Zero-dependency JavaScript toolkit (`seo-site-audit`) that audits sitemap pages 
 - License: MIT (`LICENSE`)
 
 ## Layout
-- `site-audit-console.js`: All-in-one browser console suite (full audit, SERP/social checks, heading outline, schema summary, image audit, cannibalization pairs, broken/orphan/unlisted links, plus optional `CONFIG.LINK_TARGETS` and `CONFIG.INDEXNOW_KEY`); downloads `site-audit.csv`
+- `site-audit-console.js`: All-in-one browser console toolkit (`RUN` flags, `TARGETS`, `INDEXNOW_KEY`, `INDEXNOW_DRY_RUN`); single crawl bundled into `<host>-<date>-seo-reports.zip` via zero-dependency store-only ZIP writer (UTF-8 filenames, CRC32)
 - `site-audit.mjs`: CLI full audit across sitemap pages; outputs console summary + `site-audit.csv`
 - `inspect-urls.mjs`: CLI per-URL inspection CSV from a sitemap URL, single URL, or text file (`--out` optional)
 - `check-links.mjs`: CLI broken internal link, orphan page, and unlisted-link checker
@@ -33,10 +33,10 @@ Zero-dependency JavaScript toolkit (`seo-site-audit`) that audits sitemap pages 
 - Keep all scripts single-file, dependency-free, copy-pasteable (console versions), and free of personal/specific site names (use `example.com`).
 - Sitemap loading tries `/sitemap-index.xml` first and falls back to `/sitemap.xml`, validating HTTP 200 and `<loc>` entries.
 - HTML entity decoding runs on extracted titles, descriptions, headings, and meta tags before length/overlap checks and CSV export.
-- `site-audit-console.js` preserves the original 15 CSV columns and appends `og_title,og_description,twitter_card,heading_issues,schema_issues,image_issues`.
-- Optional side effects (`DOWNLOAD_SCHEMA_JSON`, `INDEXNOW_KEY`, `INDEXNOW_DRY_RUN`) default to safe/off.
+- `site-audit-console.js` preserves the original 15 columns in `site-audit.csv` and bundles separate CSVs (`serp-preview.csv`, `image-audit.csv`, `heading-outline.csv`, `schema-report.csv`, `cannibalization.csv`, optional `internal-link-suggestions.csv`) plus `schema-dump.json` into one ZIP.
+- Optional side effects (`RUN.indexnow`, `INDEXNOW_KEY`, `INDEXNOW_DRY_RUN`) default to safe/off.
 
 ## Status
 - Last updated: 2026-12-31
-- Added 7 extra standalone console tools from `seo-scripts (1).zip`, merged them into `site-audit-console.js`, stripped all specific site references, and verified all 12 scripts pass `node --check` and end-to-end mock-server tests.
+- Replaced `site-audit-console.js` with the ZIP-bundling all-in-one SEO Toolkit (fixed sitemap fallback, Windows-safe ZIP filename, UTF-8 ZIP flag, HTML decoding, relative canonicals, homepage orphan exclusion, image size error handling, safe IndexNow dry-run, and generic `TARGETS`). Verified with `node --check` and .NET `ZipFile` extraction over all 7/8 generated reports.
 - Repo: `https://github.com/shubhambelbase/seo-site-audit` (public, `main`).

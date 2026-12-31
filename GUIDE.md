@@ -5,7 +5,7 @@
 1. Open your website in Chrome, Edge, or Firefox.
 2. Press **F12** and switch to the **Console** tab.
 3. Open [`site-audit-console.js`](site-audit-console.js), copy the entire file, paste it into the console, and press **Enter**.
-4. Read the report; `site-audit.csv` downloads automatically.
+4. Read the report; `<host>-<date>-seo-reports.zip` downloads automatically with every CSV and JSON report inside.
 
 The console version only works on the site in the current tab. To audit another site you own, open that site first, then paste.
 
@@ -24,7 +24,7 @@ node check-links.mjs https://example.com
 
 | File | What it does | Run where |
 | --- | --- | --- |
-| `site-audit-console.js` | All-in-one SEO suite (full audit, headings, schema, images, cannibalization, links, optional link suggestions & IndexNow) + CSV download | Browser console |
+| `site-audit-console.js` | All-in-one SEO toolkit (single crawl, every check, downloads `<host>-<date>-seo-reports.zip`) | Browser console |
 | `site-audit.mjs` | Full SEO audit of all sitemap pages + CSV report | Node terminal |
 | `check-links-console.js` | Broken internal links + orphan pages | Browser console |
 | `check-links.mjs` | Same link check | Node terminal |
