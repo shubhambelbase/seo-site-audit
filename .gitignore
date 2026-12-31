@@ -1,0 +1,15 @@
+# Generated audit reports
+*.csv
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment and temp files
+.env
+.env.*
+*.log
+.tmp/
+node_modules/
